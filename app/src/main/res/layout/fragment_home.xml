@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HomeFragment"
+    android:background="@color/white">
+
+    <EditText
+        android:id="@+id/search_bar"
+        android:layout_width="374dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="14dp"
+        android:autofillHints="@string/search_any_item"
+        android:background="@drawable/black_background"
+        android:drawableStart="@drawable/baseline_search_24"
+        android:elevation="45dp"
+        android:ems="10"
+        android:hint="@string/search_any_item"
+        android:inputType="text"
+        android:textColor="@color/black"
+        android:padding="16dp"
+        android:textColorHint="@color/black" />
+
+    <TextView
+        android:id="@+id/Category"
+        android:layout_width="match_parent"
+        android:layout_height="43dp"
+        android:layout_marginTop="84dp"
+        android:text="@string/explore_popular_categories"
+        android:textColor="@color/lightbrown"
+        android:padding="5dp"
+        android:textSize="25sp"
+        android:textStyle="bold" />
+    <ImageView
+        android:id="@+id/vegetablepic"
+        android:layout_width="110dp"
+        android:layout_height="100dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="126dp"
+        android:contentDescription="@string/vegetable_category"
+        android:src="@drawable/vegetables" />
+
+    <TextView
+        android:id="@+id/Vegetable"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="45dp"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/black"
+        android:layout_marginTop="226dp"
+        android:text="@string/vegetables"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/fruitpic"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginStart="160dp"
+        android:layout_marginTop="126dp"
+        android:contentDescription="@string/fruits_category"
+        android:src="@drawable/fruits" />
+
+    <TextView
+        android:id="@+id/Fruits"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="180dp"
+        android:text="@string/fruits"
+        android:textSize="20sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"
+        android:layout_marginTop="226dp"/>
+
+    <ImageView
+        android:id="@+id/grainpic"
+        android:layout_width="99dp"
+        android:layout_height="96dp"
+        android:layout_marginStart="290dp"
+        android:layout_marginTop="126dp"
+        android:contentDescription="@string/grains_and_cereals_category"
+        android:src="@drawable/grainandceraeal"
+        />
+
+    <TextView
+        android:id="@+id/GrainsandCereals"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="310dp"
+        android:textColor="@color/black"
+        android:layout_marginBottom="16dp"
+        android:layout_marginTop="224dp"
+        android:text="@string/grains"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/dryfruitpic"
+        android:layout_width="116dp"
+        android:layout_height="94dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="280dp"
+        android:src="@drawable/specialitycrop"
+        android:contentDescription="@string/dry_fruits_category"/>
+
+    <TextView
+        android:id="@+id/Dryfruit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="370dp"
+        android:text="@string/dry_fruits"
+        android:textSize="20sp"
+        android:textColor="@color/black"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/dairypic"
+        android:layout_width="105dp"
+        android:layout_height="92dp"
+        android:layout_marginStart="168dp"
+        android:layout_marginTop="280dp"
+        android:contentDescription="@string/dairy_item_category"
+        android:src="@drawable/lifestockanddairyproducts"
+        tools:ignore="ImageContrastCheck" />
+
+    <TextView
+        android:id="@+id/DairyItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:layout_marginStart="163dp"
+        android:layout_marginBottom="66dp"
+        android:text="@string/dairy_products"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="372dp"/>
+    <TextView
+        android:id="@+id/NearByMe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="410dp"
+        android:drawableStart="@drawable/baseline_location_on_24"
+        android:text="@string/near_by_me"
+        android:textColor="@color/lightbrown"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/view1"
+        android:layout_width="match_parent"
+
+        android:layout_height="277dp"
+        android:layout_marginTop="456dp"
+        android:layout_marginBottom="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+
+</FrameLayout>

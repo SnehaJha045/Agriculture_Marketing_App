@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/Home"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:icon="@drawable/baseline_home_24"
+        android:iconTint="@color/black"
+        android:title="Home"/>
+    <item
+        android:id="@+id/Booked"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:iconTint="@color/black"
+        android:icon="@drawable/baseline_check_circle_outline_24"
+        android:title="@string/booked" />
+    <item
+        android:id="@+id/Post"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:iconTint="@color/black"
+        android:icon="@drawable/baseline_post_add_24"
+        android:title="@string/post" />
+    <item
+        android:id="@+id/Profile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:iconTint="@color/black"
+        android:icon="@drawable/baseline_person_detail"
+        android:title="@string/profile" />
+
+</menu>

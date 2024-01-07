@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:name="com.example.myapplication.ProfileFragment"
+    tools:context=".ProfileFragment">
+
+    <TextView
+        android:id="@+id/profiletype"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="172dp"
+        android:textSize="20sp"
+        android:text="@string/buyer"
+       android:background="@color/Yellow"
+        android:textColor="@color/red"/>
+
+    <ImageView
+        android:id="@+id/UserImage"
+        android:layout_width="176dp"
+        android:layout_height="170dp"
+        android:layout_marginStart="110dp"
+        android:layout_marginTop="25dp"
+        android:background="@drawable/black_background"
+        android:contentDescription="@string/userimage"
+        android:scaleType="centerCrop"
+        android:src="@drawable/baseline_person_pin_24" />
+
+    <Button
+      android:id="@+id/chooseImageButton"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+        android:layout_marginStart="105dp"
+        android:layout_marginTop="200dp"
+        android:backgroundTint="@color/darkestgreen"
+        android:text="@string/choose_image"
+        android:textSize="20sp"
+        android:textColor="@color/black" />
+
+    <EditText
+        android:id="@+id/editTextName"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="300dp"
+        android:background="@drawable/edittext_background"
+        android:drawableStart="@drawable/baseline_person_24"
+        android:enabled="false"
+        android:hint="@string/name"
+        android:textColorHint="@color/black"
+        android:textColor="@color/black"
+        android:ems="10"
+        android:elevation="40dp"
+        android:minHeight="48dp"
+        android:padding="10dp"
+        android:textSize="20sp"
+        android:autofillHints="@string/name"
+        android:inputType="text" /><!-- Disable editing by default -->
+
+    <EditText
+        android:id="@+id/editTextPhoneNumber"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="355dp"
+        android:layout_marginEnd="16dp"
+        android:autofillHints="phone"
+        android:background="@drawable/edittext_background"
+        android:drawableStart="@drawable/baseline_local_phone_24"
+        android:enabled="false"
+        android:hint="@string/phonenumber"
+        android:textColorHint="@color/black"
+        android:elevation="40dp"
+        android:textColor="@color/black"
+        android:minHeight="48dp"
+        android:padding="10dp"
+        android:textSize="20sp"
+        android:inputType="phone" /> <!-- enable editing by default -->
+    <TextView
+        android:id="@+id/sendotp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="249dp"
+        android:layout_marginTop="358dp"
+        android:elevation="40dp"
+        android:textSize="32sp"
+        android:background="@drawable/btn_bg_design"
+        android:text="@string/send_otp"
+        android:visibility="gone"
+        android:textColor="@color/black" />
+
+    <EditText
+        android:id="@+id/editTextEmail"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="410dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/edittext_background"
+        android:drawableStart="@drawable/baseline_email_24"
+        android:enabled="false"
+        android:hint="@string/email"
+        android:minHeight="48dp"
+        android:elevation="40dp"
+        android:padding="10dp"
+        android:textColorHint="@color/black"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        android:inputType="textEmailAddress"
+        android:autofillHints="emailAddress" />
+
+    <EditText
+        android:id="@+id/editTextLocation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="465dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/edittext_background"
+        android:enabled="false"
+        android:hint="@string/location"
+        android:drawableStart="@drawable/baseline_location_on_24"
+        android:minHeight="48dp"
+        android:padding="10dp"
+        android:textColorHint="@color/black"
+        android:textColor="@color/black"
+        android:elevation="40dp"
+        android:textSize="20sp"
+        android:inputType="text"
+        android:autofillHints="postalAddress"
+        android:onClick="location"/>
+
+    <Button
+        android:id="@+id/buttonEdit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="140dp"
+        android:backgroundTint="@color/darkestgreen"
+        android:layout_marginTop="516dp"
+        android:text="@string/edit"
+        android:textColor="@color/black"
+        android:textSize="30sp"
+        android:visibility="visible"/>
+
+    <Button
+        android:id="@+id/buttonSave"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="516dp"
+        android:layout_marginStart="140dp"
+        android:backgroundTint="@color/darkestgreen"
+        android:text="@string/save"
+        android:textColor="@color/black"
+        android:textSize="35sp"
+        android:visibility="gone"/>
+
+    <Button
+        android:id="@+id/buttonlogout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="120dp"
+        android:layout_marginTop="600dp"
+        android:backgroundTint="@color/darkestgreen"
+        android:text="@string/log_out"
+        android:textColor="@color/black"
+        android:textSize="30sp"
+        android:visibility="visible" />
+
+
+</FrameLayout>

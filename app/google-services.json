@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "420715835702",
+    "project_id": "agriculture-marketing-app",
+    "storage_bucket": "agriculture-marketing-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420715835702:android:c4ff40853a18e30954c397",
+        "android_client_info": {
+          "package_name": "com.example.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1jjWxmpiIssazrPtMOWu_WXMJS0uPaOM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

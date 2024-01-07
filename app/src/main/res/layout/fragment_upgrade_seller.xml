@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".UpgradeSellerFragment">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/upgrade_as_seller"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+
+        <ImageView
+            android:id="@+id/imageViewNationalCard"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/brown_background"
+            android:contentDescription="@string/usernationalcard" />
+
+        <EditText
+            android:id="@+id/editTextNationalCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/national_card_number"
+            android:minHeight="48dp"
+            android:inputType="number"
+            android:textColorHint="@color/black" />
+
+
+        <ImageView
+            android:id="@+id/imageViewPanCard"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:contentDescription="@string/userpancard"
+            android:background="@drawable/brown_background"
+            android:layout_marginTop="16dp"
+            />
+
+        <EditText
+            android:id="@+id/editTextPanCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:hint="@string/pan_card_number"
+            android:minHeight="48dp"
+            android:textColorHint="@color/black" />
+
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/darkestgreen"
+            android:minHeight="48dp"
+            android:text="@string/submit"
+            android:textColor="@color/white"
+            android:textSize="30sp" />
+    </LinearLayout>
+
+</FrameLayout>

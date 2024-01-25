@@ -27,7 +27,7 @@ import com.google.firebase.auth.FirebaseUser;
 public class Login extends AppCompatActivity {
     Button Log_In;
     EditText Email, Password;
-    TextView Register,ForgotPassword;
+    TextView Register, ForgotPassword;
     FirebaseAuth auth;
     ProgressBar progressBar;
     ImageView ShowHidePwd;
@@ -97,24 +97,34 @@ public class Login extends AppCompatActivity {
                         // Check if the user's email is verified
                         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
                         if (user != null && user.isEmailVerified()) {
-                            // User is logged in and email is verified
-                            progressBar.setVisibility(View.GONE);
-                            Toast.makeText(Login.this, "Login Successfully", Toast.LENGTH_SHORT).show();
+                            if (userEmail.equals("sashijha045@gmail.com") && userPassword.equals("admin123")) {
+                                progressBar.setVisibility(View.GONE);
+                                Toast.makeText(Login.this, "Admin Login Successfully", Toast.LENGTH_SHORT).show();
 
-                            Intent intent = new Intent(Login.this, Homepage.class);
-                            startActivity(intent);
-                            finish();
+
+                                Intent intent = new Intent(Login.this, AdminPanelActivity.class);
+                                startActivity(intent);
+                                finish();
+                            } else {
+                                progressBar.setVisibility(View.GONE);
+                                Toast.makeText(Login.this, "Login Successfully", Toast.LENGTH_SHORT).show();
+
+                                Intent intent = new Intent(Login.this, Homepage.class);
+                                startActivity(intent);
+                                finish();
+                            }
                         } else {
                             progressBar.setVisibility(View.GONE);
                             Toast.makeText(Login.this, "Email not verified. Please check your email and verify your account.", Toast.LENGTH_SHORT).show();
-
                         }
                     } else {
                         progressBar.setVisibility(View.GONE);
-                        Toast.makeText(Login.this, "Email or password is incorrect ", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(Login.this, "Email or password is incorrect ", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Login.this, "Error: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }
+
     private void showForgotPasswordDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(this, R.style.AlertDialogTheme));
         builder.setTitle("Forgot Password");

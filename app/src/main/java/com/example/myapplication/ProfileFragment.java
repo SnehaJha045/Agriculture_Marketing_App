@@ -30,6 +30,7 @@ import com.bumptech.glide.Glide;
 import com.example.myapplication.activities.MainActivity;
 import com.example.myapplication.activities.Otpverification;
 import com.example.myapplication.activities.Userlocation;
+import com.example.myapplication.activities.models.User;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -60,7 +61,7 @@ public class ProfileFragment  extends Fragment {
     String location;
     String otp, phone;
     String message = "is your verification code ";
-    TextView sendotp;
+    TextView sendotp,profiletype;
 
 
     @Override
@@ -80,6 +81,7 @@ public class ProfileFragment  extends Fragment {
         editTextLocation = view.findViewById(R.id.editTextLocation);
         sendotp = view.findViewById(R.id.sendotp);
         buttonlogout=view.findViewById(R.id.buttonlogout);
+        profiletype=view.findViewById(R.id.profiletype);
 
         // Set the maximum length for the phone number
         InputFilter[] filters = new InputFilter[1];
@@ -101,6 +103,32 @@ public class ProfileFragment  extends Fragment {
             editTextEmail.setText(currentUser.getEmail());
             editTextName.setText(currentUser.getDisplayName());
         }
+        // Fetch the profileType from the Realtime Database
+        DatabaseReference profileTypeRef = FirebaseDatabase.getInstance().getReference()
+                .child("users")
+                .child(currentUser.getUid())
+                .child("profileType");
+        profileTypeRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    String profileType = dataSnapshot.getValue(String.class);
+                    if (profileType != null) {
+                        profiletype.setText(profileType);
+                    } else {
+                        Log.e("FirebaseData", "Profile type is null");
+                    }
+                } else {
+                    Log.e("FirebaseData", "DataSnapshot does not exist");
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FirebaseData", "Error: " + error.getMessage());
+            }
+        });
+
         chooseImageButton.setOnClickListener(v -> openGallery());
         buttonEdit.setOnClickListener(v -> setEditMode(true));  // Switch to edit mode
         buttonSave.setVisibility(View.GONE);

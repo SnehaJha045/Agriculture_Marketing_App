@@ -123,7 +123,7 @@
                 android:layout_marginStart="128dp"
                 android:layout_marginTop="46dp"
                 android:backgroundTint="@color/darkgreen"
-                android:text="@string/login"
+                android:text="@string/log_in"
                 android:textColor="@color/black"
                 android:textSize="35sp"
                 app:layout_constraintStart_toStartOf="parent"

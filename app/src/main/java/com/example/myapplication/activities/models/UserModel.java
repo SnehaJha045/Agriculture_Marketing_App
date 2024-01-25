@@ -4,6 +4,7 @@ public class UserModel {
     String name;
     String email;
     String password;
+    String profileType;
 
     public UserModel() {
     }
@@ -12,6 +13,7 @@ public class UserModel {
 
         this.name = name;
         this.email = email;
+        this.profileType = "Buyer";
        // this.password = password;
     }
 
@@ -38,4 +40,7 @@ public class UserModel {
     public void setPassword(String password) {
         this.password = password;
     }
+    public String getProfileType() {return profileType;}
+
+    public void setProfileType(String profileType) {this.profileType = profileType;}
 }

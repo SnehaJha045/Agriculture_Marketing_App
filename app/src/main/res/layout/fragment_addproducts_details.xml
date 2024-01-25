@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AddproductsDetails">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+
+        <ImageView
+            android:id="@+id/imageViewProduct"
+            android:layout_width="177dp"
+            android:layout_height="137dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="start"
+            android:layout_marginStart="132dp"
+            android:layout_marginEnd="118dp"
+            android:background="@drawable/black_border"
+            android:contentDescription="@string/product_image"
+            android:src="@drawable/baseline_add_24" />
+
+        <Button
+            android:id="@+id/btnCapturePhoto"
+            android:layout_width="177dp"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/imageViewProduct"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="118dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginEnd="100dp"
+            android:backgroundTint="@color/darkestgreen"
+            android:gravity="center"
+            android:text="@string/capture_photo" />
+
+        <LinearLayout
+            android:id="@+id/spinnerlayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/btnCapturePhoto"
+          android:background="@drawable/black_border">
+
+            <Spinner
+                android:id="@+id/categorySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/black" />
+        </LinearLayout>
+
+        <AutoCompleteTextView
+            android:id="@+id/autoCompleteProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/spinnerlayout"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/black_border"
+            android:hint="@string/product_name"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
+            android:textSize="25sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:layout_below="@+id/autoCompleteProductName"
+            android:id="@+id/PriceQuantity">
+
+        <EditText
+            android:id="@+id/editTextPrice"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/black_border"
+            android:hint="@string/price_per_kilo"
+            android:inputType="numberDecimal"
+            android:textColor="@color/black"
+            android:padding="10dp"
+            android:textColorHint="@color/black"
+            android:textSize="25sp" />
+
+        <EditText
+            android:id="@+id/editTextQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/black_border"
+            android:hint="@string/quantity"
+            android:inputType="number"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
+            android:textSize="25sp" />
+        </LinearLayout>
+        <EditText
+            android:id="@+id/editTextDescription"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_below="@id/PriceQuantity"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/black_border"
+            android:hint="@string/description"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
+            android:textSize="25sp" />
+
+        <EditText
+            android:id="@+id/editTextLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/editTextDescription"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/black_border"
+            android:hint="@string/location"
+            android:padding="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/black"
+            android:textSize="25sp" />
+        <LinearLayout
+            android:id="@+id/FarmerDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editTextLocation"
+            android:layout_marginTop="16dp"
+            android:background="@color/orange"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/person_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/person"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/FarmerName"
+                android:textColor="@color/black"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/FarmerPhoneNumber"
+                android:textColor="@color/black"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="100dp"/>
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnUpload"
+            android:layout_width="156dp"
+            android:layout_height="74dp"
+            android:layout_below="@id/FarmerDetail"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="131dp"
+            android:layout_marginTop="26dp"
+            android:layout_marginEnd="108dp"
+            android:backgroundTint="@color/darkestgreen"
+            android:text="@string/upload" />
+
+
+    </RelativeLayout>
+    </ScrollView>
+
+
+</FrameLayout>

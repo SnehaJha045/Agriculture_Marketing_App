@@ -1,61 +1,125 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".UpgradeSellerFragment">
+    android:layout_height="match_parent">
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/upgrade_as_seller"
+        android:textColor="@color/darkbrown"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- National Card Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/upload_citizenship_card_message"
+                android:textColor="@color/darkbrown"
+                android:textSize="22sp"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/upload_citizenship_card_front"
+                android:textColor="@color/darkbrown"
+                android:textSize="22sp"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"/>
+
+            <ImageView
+                android:id="@+id/imageViewNationalCardFront"
+                android:layout_width="230dp"
+                android:layout_height="150dp"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/usernationalcard"
+                android:src="@drawable/placeholderfront" />
+
+    <!-- Nepali Citizenship Card Back Picture Section -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/upgrade_as_seller"
-            android:textColor="@color/black"
-            android:textSize="24sp"
+            android:text="@string/upload_citizenship_card_back"
+            android:textColor="@color/darkbrown"
+            android:textSize="22sp"
             android:layout_gravity="center"
-            android:layout_marginBottom="16dp"/>
-
+            android:layout_marginTop="16dp"/>
 
         <ImageView
-            android:id="@+id/imageViewNationalCard"
-            android:layout_width="match_parent"
+            android:id="@+id/imageViewNationalCardBack"
+            android:layout_width="230dp"
             android:layout_height="150dp"
             android:layout_marginTop="16dp"
-            android:background="@drawable/brown_background"
-            android:contentDescription="@string/usernationalcard" />
-
+            android:layout_gravity="center"
+            android:src="@drawable/placeholderback"
+            android:contentDescription="@string/usernationalcardback" />
         <EditText
             android:id="@+id/editTextNationalCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/national_card_number"
             android:minHeight="48dp"
-            android:inputType="number"
+            android:gravity="center"
+            android:inputType="text"
+            android:textSize="25sp"
+            android:background="@drawable/black_border"
+            android:textColor="@color/black"
             android:textColorHint="@color/black" />
+    </LinearLayout>
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/choose_sale_scale_message"
+            android:textColor="@color/darkbrown"
+            android:textSize="22sp"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"/>
 
-        <ImageView
-            android:id="@+id/imageViewPanCard"
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:contentDescription="@string/userpancard"
-            android:background="@drawable/brown_background"
-            android:layout_marginTop="16dp"
-            />
-
-        <EditText
-            android:id="@+id/editTextPanCard"
+        <!-- Scale Options -->
+        <RadioGroup
+            android:id="@+id/radioGroupScale"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="number"
-            android:hint="@string/pan_card_number"
-            android:minHeight="48dp"
-            android:textColorHint="@color/black" />
+            android:orientation="vertical"
 
+            android:layout_marginTop="16dp">
+            <RadioButton
+                android:id="@+id/radioSmallScale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+              android:theme="@style/RadioButtonStyle"
+                android:text="@string/small_scale"/>
+            <RadioButton
+                android:id="@+id/radioLargeScale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:theme="@style/RadioButtonStyle"
+                android:layout_marginTop="10dp"
+                android:text="@string/large_scale"/>
+        </RadioGroup>
+
+        <!-- Submit Button -->
         <Button
             android:id="@+id/btnSubmit"
             android:layout_width="wrap_content"
@@ -67,6 +131,6 @@
             android:text="@string/submit"
             android:textColor="@color/white"
             android:textSize="30sp" />
-    </LinearLayout>
 
-</FrameLayout>
+    </LinearLayout>
+</ScrollView>

@@ -75,7 +75,7 @@ public class Userlocation extends AppCompatActivity {
         mapView.getOverlays().clear();
         addMarker(latitude, longitude, "Current Location");
         mapView.getController().setCenter(new GeoPoint(latitude, longitude));
-        mapView.invalidate(); // Forces a redraw of the map
+        mapView.invalidate();
     }
     private void updateLocationTextView(Location location) {
         Geocoder geocoder = new Geocoder(this, Locale.getDefault());

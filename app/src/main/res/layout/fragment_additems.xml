@@ -5,6 +5,10 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".Additems">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView"
         android:layout_width="match_parent"
@@ -43,6 +47,7 @@
                     android:hint="@string/product_name"
                     android:minHeight="48dp"
                     android:textColorHint="@color/black"
+                    android:enabled="false"
                     android:inputType="text"
                     android:autofillHints="" />
 
@@ -58,6 +63,7 @@
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:hint="@string/quantity"
+                        android:enabled="false"
                         android:textColorHint="@color/black"
                         tools:ignore="TouchTargetSizeCheck"
                         android:inputType="number" />
@@ -69,6 +75,7 @@
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:hint="@string/price"
+                        android:enabled="false"
                         android:textColorHint="@color/black"
                         tools:ignore="TouchTargetSizeCheck"
                         android:inputType="number" />
@@ -78,6 +85,7 @@
                     android:id="@+id/buttonUploadProduct"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:enabled="false"
                     android:backgroundTint="@color/darkestgreen"
                     android:text="@string/upload_product"
                     android:textColor="@color/black" />
@@ -85,9 +93,12 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
-   <!---->
-
-
-
-
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewUserItems"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+    </LinearLayout>
 </FrameLayout>

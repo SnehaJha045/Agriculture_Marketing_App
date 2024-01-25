@@ -116,6 +116,7 @@ public class Registration extends AppCompatActivity {
                                         if (emailTask.isSuccessful()) {
                                             // Email verification successful
                                             UserModel userModel = new UserModel(userName, userEmail);
+                                            //userModel.setProfileType("user");
                                             String uid = user.getUid();
                                             DatabaseReference userRef = database.getReference().child("users").child(uid);
                                             userRef.setValue(userModel);

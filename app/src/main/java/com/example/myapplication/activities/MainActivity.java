@@ -12,6 +12,7 @@ import com.example.myapplication.R;
 import com.google.firebase.auth.FirebaseAuth;
 import android.content.SharedPreferences;
 
+
 public class MainActivity extends AppCompatActivity {
     ProgressBar progressBar;
     FirebaseAuth auth;
@@ -31,19 +32,18 @@ public class MainActivity extends AppCompatActivity {
         progressBar=findViewById(R.id.progressBar3);
         progressBar.setVisibility(View.GONE);
 
-
         if (isLoggedIn) {
             // Navigate to the HomeActivity
            startActivity(new Intent(MainActivity.this, Homepage.class));
             finish(); // Finish the WelcomeActivity
         }
 
-     //if(null != auth.getCurrentUser()){
-     // progressBar.setVisibility(View.VISIBLE);
-       // Toast.makeText(this, "please wait you are already logged in", Toast.LENGTH_SHORT).show();
-      //  startActivity(new Intent(MainActivity.this, Homepage.class));
-    //  finish(); // Finish the MainActivity
-   // }
+     if(null != auth.getCurrentUser()){
+      progressBar.setVisibility(View.VISIBLE);
+        Toast.makeText(this, "please wait you are already logged in", Toast.LENGTH_SHORT).show();
+        startActivity(new Intent(MainActivity.this, Homepage.class));
+      finish(); // Finish the MainActivity
+        }
     }
 
     public void Login(View view) {

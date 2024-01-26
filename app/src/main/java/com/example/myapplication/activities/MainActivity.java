@@ -38,12 +38,12 @@ public class MainActivity extends AppCompatActivity {
             finish(); // Finish the WelcomeActivity
         }
 
-     if(null != auth.getCurrentUser()){
-      progressBar.setVisibility(View.VISIBLE);
-        Toast.makeText(this, "please wait you are already logged in", Toast.LENGTH_SHORT).show();
-        startActivity(new Intent(MainActivity.this, Homepage.class));
-      finish(); // Finish the MainActivity
-        }
+//     if(null != auth.getCurrentUser()){
+//      progressBar.setVisibility(View.VISIBLE);
+//        Toast.makeText(this, "please wait you are already logged in", Toast.LENGTH_SHORT).show();
+//        startActivity(new Intent(MainActivity.this, Homepage.class));
+//      finish(); // Finish the MainActivity
+//        }
     }
 
     public void Login(View view) {

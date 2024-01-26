@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.myapplication.R;
 import com.example.myapplication.activities.models.Category;
@@ -51,10 +52,12 @@ public class AddItems extends AppCompatActivity {
 
     private String categoryId;
     private String selectedCategoryId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_items);
+        Category category = null;
 
         categorySpinner = findViewById(R.id.categorySpinner);
         productNameEditText = findViewById(R.id.ProductName);
@@ -63,6 +66,7 @@ public class AddItems extends AppCompatActivity {
         categoryAdapter = new CustomArrayAdapter(this, R.layout.spinner_dropdown_item, categoryList);
         categorySpinner.setAdapter(categoryAdapter);
         categoriesRef = FirebaseDatabase.getInstance().getReference().child("categories");
+        productsRef = FirebaseDatabase.getInstance().getReference().child("products");
         RecyclerView recyclerView = findViewById(R.id.recyclerView);
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         recyclerView.setLayoutManager(layoutManager);
@@ -103,6 +107,11 @@ public class AddItems extends AppCompatActivity {
         });
     }
     private void fetchProductsForCategory(Category category) {
+        if (category == null || category.getCategoryId() == null) {
+            // Log an error or handle the case where category or category ID is null
+            Log.e("FetchProducts", "Category or Category ID is null");
+            return;
+        }
         String categoryId = category.getCategoryId();
 
         DatabaseReference productsReference = categoriesRef.child(categoryId).child("products");
@@ -113,7 +122,7 @@ public class AddItems extends AppCompatActivity {
                 List<ProductItem> products = new ArrayList<>();
 
                 // Add category name as a header
-                products.add(new ProductItem(category.getCategoryName())); // Use the appropriate method to get the category name
+                products.add(new ProductItem(category.getCategoryName()));
 
                 for (DataSnapshot productSnapshot : dataSnapshot.getChildren()) {
                     String productName = productSnapshot.child("productName").getValue(String.class);
@@ -136,6 +145,7 @@ public class AddItems extends AppCompatActivity {
     }
     private void addProduct() {
         String selectedCategoryId = getSelectedCategoryId();
+        productsRef = FirebaseDatabase.getInstance().getReference().child("products");
 
         if (selectedCategoryId != null) {
             // Get the product name from the EditText
